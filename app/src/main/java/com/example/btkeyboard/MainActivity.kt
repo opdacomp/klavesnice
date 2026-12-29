@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -58,9 +59,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             Surface(
                 modifier = Modifier.fillMaxSize(),
-                color = Color(0xFF141B22)
+                color = Color(0xFF050C17)
             ) {
-                BilliardKeyboardScreen()
+                BilliardKeyboardScreen(
+                    onCloseApp = { finishAffinity() }
+                )
             }
         }
     }
@@ -127,7 +130,7 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    fun BilliardKeyboardScreen() {
+    fun BilliardKeyboardScreen(onCloseApp: () -> Unit) {
         val status by remember { statusText }
         val connected by remember { isConnected }
         var lastPressed by remember { mutableStateOf("-") }
@@ -159,21 +162,27 @@ class MainActivity : ComponentActivity() {
                 .padding(horizontal = 20.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            // Zvětšený a vycentrovaný zlatý nadpis
             Text(
                 text = "Klávesnice pro počítadlo kulečníku",
-                color = Color.White,
-                fontSize = 28.sp,
+                modifier = Modifier.fillMaxWidth(),
+                color = Color(0xFFFFD54F),
+                fontSize = 34.sp,
                 fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
 
-            Row(
+            // Stavový řádek: vlevo stav, uprostřed poslední akce, vpravo tlačítko X ve stylu Windows
+            Box(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                contentAlignment = Alignment.Center
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    modifier = Modifier.align(Alignment.CenterStart),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Box(
                         modifier = Modifier
                             .size(10.dp)
@@ -186,38 +195,115 @@ class MainActivity : ComponentActivity() {
                     Text(
                         text = "Stav: $status",
                         color = if (connected) Color(0xFF4ADE80) else Color(0xFFCBD5E1),
-                        fontSize = 14.sp
+                        fontSize = 15.sp
                     )
                 }
 
                 Text(
                     text = "Poslední akce: $lastPressed",
+                    modifier = Modifier.align(Alignment.Center),
                     color = Color(0xFFCBD5E1),
-                    fontSize = 14.sp
+                    fontSize = 15.sp
                 )
+
+                Button(
+                    onClick = onCloseApp,
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .size(36.dp),
+                    shape = RoundedCornerShape(6.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFB71C1C),
+                        contentColor = Color.White
+                    ),
+                    border = BorderStroke(1.dp, Color.White),
+                    contentPadding = PaddingValues(0.dp)
+                ) {
+                    Text(
+                        text = "✕",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
 
+            // Horní řada tlačítek
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                BilliardButton("Hráč", 0x04, Modifier.weight(1f).fillMaxHeight()) { lastPressed = it }
-                BilliardButton("-", 0x09, Modifier.weight(1f).fillMaxHeight()) { lastPressed = it }
-                BilliardButton("000", 0x0A, Modifier.weight(1f).fillMaxHeight()) { lastPressed = it }
+                BilliardButton(
+                    label = "Hráč",
+                    keyCode = 0x04,
+                    containerColor = Color(0xFF1565C0),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                ) { lastPressed = it }
+
+                BilliardButton(
+                    label = "-",
+                    keyCode = 0x09,
+                    containerColor = Color(0xFF6A1B9A),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                ) { lastPressed = it }
+
+                BilliardButton(
+                    label = "000",
+                    keyCode = 0x0A,
+                    containerColor = Color(0xFF1C1C1C),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                ) { lastPressed = it }
             }
 
+            // Spodní řada tlačítek
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                BilliardButton("1", 0x05, Modifier.weight(1f).fillMaxHeight()) { lastPressed = it }
-                BilliardButton("2", 0x06, Modifier.weight(1f).fillMaxHeight()) { lastPressed = it }
-                BilliardButton("10", 0x07, Modifier.weight(1f).fillMaxHeight()) { lastPressed = it }
-                BilliardButton("20", 0x08, Modifier.weight(1f).fillMaxHeight()) { lastPressed = it }
+                BilliardButton(
+                    label = "1",
+                    keyCode = 0x05,
+                    containerColor = Color(0xFF2E7D32),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                ) { lastPressed = it }
+
+                BilliardButton(
+                    label = "2",
+                    keyCode = 0x06,
+                    containerColor = Color(0xFF2E7D32),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                ) { lastPressed = it }
+
+                BilliardButton(
+                    label = "10",
+                    keyCode = 0x07,
+                    containerColor = Color(0xFF2E7D32),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                ) { lastPressed = it }
+
+                BilliardButton(
+                    label = "20",
+                    keyCode = 0x08,
+                    containerColor = Color(0xFF2E7D32),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                ) { lastPressed = it }
             }
         }
     }
@@ -226,6 +312,7 @@ class MainActivity : ComponentActivity() {
     fun BilliardButton(
         label: String,
         keyCode: Byte,
+        containerColor: Color,
         modifier: Modifier = Modifier,
         onPressed: (String) -> Unit
     ) {
@@ -240,10 +327,10 @@ class MainActivity : ComponentActivity() {
             modifier = modifier,
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF25323F),
+                containerColor = containerColor,
                 contentColor = Color.White
             ),
-            border = BorderStroke(1.5.dp, Color(0xFF3E5266)),
+            border = BorderStroke(2.dp, Color.White),
             contentPadding = PaddingValues(0.dp)
         ) {
             Text(
