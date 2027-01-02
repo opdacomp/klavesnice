@@ -382,18 +382,18 @@ class MainActivity : ComponentActivity() {
                 ) { lastPressed = it }
 
                 BilliardButton(
-                    label = "-",
-                    keyCode = 0x09,
-                    containerColor = Color(0xFF6A1B9A),
+                    label = "000",
+                    keyCode = 0x0A,
+                    containerColor = Color(0xFF1C1C1C),
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
                 ) { lastPressed = it }
 
                 BilliardButton(
-                    label = "000",
-                    keyCode = 0x0A,
-                    containerColor = Color(0xFF1C1C1C),
+                    label = "Konec hry",
+                    keyCode = 0x0B,
+                    containerColor = Color(0xFFB71C1C),
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
@@ -438,6 +438,15 @@ class MainActivity : ComponentActivity() {
                     label = "20",
                     keyCode = 0x08,
                     containerColor = Color(0xFF2E7D32),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                ) { lastPressed = it }
+
+                BilliardButton(
+                    label = "-",
+                    keyCode = 0x09,
+                    containerColor = Color(0xFF6A1B9A),
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
